@@ -1,6 +1,15 @@
 [package]
 name = "lipre"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 
 [dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+
+
+[profile.release]
+opt-level = "z"
+lto = true          # or "fat" for full cross-crate LTO; "thin" for faster builds
+codegen-units = 1 # 1 gives best optimization/inlining; slower compile times
+panic = "abort"   # skips stack unwinding overhead and shrinks binary size
+strip = true      # removes symbol/debug info from the final binary
